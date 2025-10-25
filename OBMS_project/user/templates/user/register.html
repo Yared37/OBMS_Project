@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="{% static 'user/lomain.css' %}">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <title>Register-page</title>
+</head>
+<body>
+    <div class="back-to-home">
+        <a href="{% url 'landing' %}"><i class="ri-arrow-go-back-line"></i> Back to Home</a>
+     </div>
+    <div class="wrapper">
+        <div class="title">
+            Create an account
+        </div>
+        <form method="POST" action="">
+            {% csrf_token %}
+            <div class="field">
+                {{ form.username }}
+                <label>{{ form.username.label }}</label>
+            </div>
+            <div class="field">
+                {{ form.email }}
+               <label>{{ form.email.label }}</label>
+            </div>
+            <div class="field">
+                {{ form.password1 }}
+                <label>{{ form.password1.label }}</label>
+            </div>
+            <div class="field">
+                {{ form.password2 }}
+                <label>{{ form.password2.label }}</label>
+            </div>
+            <div class="field">
+                <input type="submit" value="Register">
+            </div>
+            <div class="signin-link">
+                Already have an account? <a href="{% url 'user-login' %}">Sign In</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

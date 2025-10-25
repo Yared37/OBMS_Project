@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ project.name }} - Details</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #eef2ff;
+      margin: 0; padding: 20px;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    h2 {
+      color: #222;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+    p.description {
+      font-size: 1.1rem;
+      color: #444;
+      margin-bottom: 1.5rem;
+      line-height: 1.4;
+    }
+    a.add-task-btn {
+      background: #2563eb;
+      color: white;
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 3px 7px rgba(37,99,235,0.4);
+      display: inline-block;
+      margin-bottom: 2rem;
+      transition: background 0.3s ease;
+    }
+    a.add-task-btn:hover {
+      background: #1d4ed8;
+    }
+    h3 {
+      color: #333;
+      margin-bottom: 1rem;
+    }
+    ul.task-list {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill,minmax(280px,1fr));
+      gap: 18px;
+    }
+    ul.task-list li {
+      background: white;
+      border-radius: 12px;
+      padding: 15px 20px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      transition: box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    ul.task-list li:hover {
+      box-shadow: 0 6px 22px rgba(0,0,0,0.15);
+    }
+    ul.task-list li strong {
+      font-size: 1.1rem;
+      color: #111;
+      margin-bottom: 0.5rem;
+    }
+    ul.task-list li .status {
+      font-size: 0.9rem;
+      color: #555;
+      margin-bottom: 0.3rem;
+      font-weight: 600;
+      text-transform: capitalize;
+    }
+    ul.task-list li .deadline {
+      font-size: 0.85rem;
+      color: #777;
+      font-style: italic;
+    }
+    ul.task-list li.empty-msg {
+      grid-column: 1/-1;
+      text-align: center;
+      color: #777;
+      font-style: italic;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <h2>{{ project.name }}</h2>
+  <p class="description">{{ project.description }}</p>
+  <a href="{% url 'add_task' project.id %}" class="add-task-btn">+ Add Task</a>
+
+  <h3>Tasks</h3>
+  <ul class="task-list">
+    {% for task in tasks %}
+      <li>
+        <strong>{{ task.title }}</strong>
+        <span class="status">Status: {{ task.status }}</span>
+        <span class="deadline">Due: {{ task.deadline }}</span>
+      </li>
+    {% empty %}
+      <li class="empty-msg">No tasks yet.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>

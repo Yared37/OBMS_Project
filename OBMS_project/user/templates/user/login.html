@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="stylesheet" type="text/css" href="{% static 'user/lomain.css' %}">
+   <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+   <!-- <link rel="icon" type="image/png" href="{% static 'Todo/logo.png' %}"> -->
+
+   <title>Login-Page</title>
+</head>
+
+<body>
+   
+   <div class="col-md-8">
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags }}">
+             {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+   </div>
+
+   <div class="back-to-home">
+      <a href="{% url 'landing' %}"><i class="ri-arrow-go-back-line"></i> Back to Home</a>
+   </div>
+   <div class="wrapper">
+      <div class="title">
+         Login
+      </div>
+      <form method="POST" action="{% url 'user-login' %}">
+         {% csrf_token %}
+         <div class="field">
+            {{ form.username }}
+            <label>{{ form.username.label }}</label>
+         </div>
+         <div class="field">
+            {{ form.password }}
+            <label>{{ form.password.label }}</label>
+         </div>
+         <div style="margin-bottom: 15px; text-align: right;">
+            <a href="{% url 'password_reset' %}" style="font-size: 0.9rem; color: #007bff;">Forgot your password?</a>
+         </div>
+         <div class="field">
+            <input type="submit" value="Login">
+         </div>
+         <div class="signup-link">
+            Don't have an account? <a href="{% url 'user-register' %}">Register now</a>
+         </div>
+      </form>
+   </div>
+   {% if form.errors %}
+      <div class="error">
+         <p>{{ form.errors }}</p>
+      </div>
+   {% endif %}
+</body>
+</html>
